@@ -148,12 +148,28 @@ const tempAudioChunksIndexedDB: StorageDB = new LocalForageStorage(
   'Database for storing the chunks of an ongoing voice recording, to recover it if Cockpit closes mid-recording.'
 )
 
+const dataflashLogsIndexedDB: StorageDB = new LocalForageStorage(
+  'Cockpit - Dataflash Logs',
+  'cockpit-dataflash-logs-db',
+  1.0,
+  'Vehicle dataflash logs captured from the MAVLink stream.'
+)
+
+const tempDataflashLogChunksIndexedDB: StorageDB = new LocalForageStorage(
+  'Cockpit - Temporary Dataflash Logs',
+  'cockpit-temp-dataflash-logs-db',
+  1.0,
+  'Database for storing the chunks of a dataflash log being captured, to be merged once it ends.'
+)
+
 const electronVideoStorage = new ElectronStorage(['videos'])
 const temporaryElectronVideoStorage = new ElectronStorage(['videos', 'temporary-video-chunks'])
 const electronSnapshotStorage = new ElectronStorage(['snapshots'])
 const snapshotThumbnailsStorage = new ElectronStorage(['snapshots', 'thumbs'])
 const electronAudioStorage = new ElectronStorage(['audio'])
 const temporaryElectronAudioStorage = new ElectronStorage(['audio', 'temporary-audio-chunks'])
+const electronDataflashLogStorage = new ElectronStorage(['dataflash-logs'])
+const temporaryElectronDataflashLogStorage = new ElectronStorage(['dataflash-logs', 'temporary-chunks'])
 
 export const videoStorage = isElectron() ? electronVideoStorage : videoStoringIndexedDB
 export const tempVideoStorage = isElectron() ? temporaryElectronVideoStorage : tempVideoChunksIndexdedDB
@@ -161,3 +177,7 @@ export const snapshotStorage = isElectron() ? electronSnapshotStorage : snapshot
 export const snapshotThumbStorage = isElectron() ? snapshotThumbnailsStorage : snapshotThumbnailsIndexedDB
 export const audioStorage = isElectron() ? electronAudioStorage : audioRecordingsIndexedDB
 export const tempAudioStorage = isElectron() ? temporaryElectronAudioStorage : tempAudioChunksIndexedDB
+export const dataflashLogStorage = isElectron() ? electronDataflashLogStorage : dataflashLogsIndexedDB
+export const tempDataflashLogStorage = isElectron()
+  ? temporaryElectronDataflashLogStorage
+  : tempDataflashLogChunksIndexedDB

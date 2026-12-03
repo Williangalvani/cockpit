@@ -553,6 +553,13 @@ msgstr[0] "将更新 ${ 0 } 个小部件。"
 msgid "${ 0 } widgets"
 msgstr "${ 0 } 个小部件"
 
+#: src/components/DataflashLogsPanel.vue
+#, javascript-format
+msgid ""
+"${ 0 } · ${ 1 } blocks · ${ 2 } kB · ${ 3 } kB/s · ${ 4 } missing · ${ 5 } "
+"lost"
+msgstr ""
+
 #: src/libs/actions/mavlink-message-actions-message-definitions.ts
 #, javascript-format
 msgid "${ 0 } · Reserved"
@@ -1483,6 +1490,10 @@ msgstr[0] "另有 ${ 0 } 项，列于地形面板中。"
 msgid "Animated help"
 msgstr "动画帮助"
 
+#: src/components/DataflashLogsPanel.vue
+msgid "Another Cockpit window on this computer is already capturing."
+msgstr ""
+
 #: src/components/OtherControlStationWarningDialog.vue
 msgid "Another GCS is in control"
 msgstr "另一个地面站正在控制"
@@ -2346,6 +2357,7 @@ msgstr "加拿大水文局对加拿大水域的测量数据，已测量区域每
 #: src/components/BaseStationConfigPanel.vue
 #: src/components/BaseStationGnssSetupDialog.vue
 #: src/components/DataLakeVariableDialog.vue
+#: src/components/DataflashLogsPanel.vue
 #: src/components/EditMenu.vue
 #: src/components/ExternalFeaturesDiscoveryModal.vue
 #: src/components/GlobalOriginDialog.vue
@@ -2490,6 +2502,10 @@ msgstr "离地高度上限为"
 #: src/components/mini-widgets/SnapshotTool.vue
 msgid "Capture Cockpit work area (standalone-only feature)"
 msgstr "捕获 Cockpit 工作区（仅独立版功能）"
+
+#: src/components/DataflashLogsPanel.vue
+msgid "Capture vehicle dataflash logs"
+msgstr ""
 
 #: src/components/development/MAVLinkMessagesDumper.vue
 msgid "Captured:"
@@ -3605,6 +3621,11 @@ msgstr "无法复制命令。请选中后手动复制。"
 msgid "Could not delete that dataset:"
 msgstr "无法删除该数据集："
 
+#: src/components/DataflashLogsPanel.vue
+#, javascript-format
+msgid "Could not delete the dataflash log. ${ 0 }"
+msgstr ""
+
 #: src/components/VoiceRecordingsLibrary.vue
 #, javascript-format
 msgid "Could not delete the voice recordings. ${ 0 }"
@@ -3617,6 +3638,11 @@ msgstr "无法检测到可获取有效 GNSS 数据的波特率。"
 #: src/views/ConfigurationAlertsView.vue
 msgid "Could not download all voices. Check your internet connection and try again."
 msgstr "无法下载全部语音。请检查网络连接后重试。"
+
+#: src/components/DataflashLogsPanel.vue
+#, javascript-format
+msgid "Could not download the dataflash log. ${ 0 }"
+msgstr ""
 
 #: src/components/VoiceRecordingsLibrary.vue
 #, javascript-format
@@ -3646,6 +3672,11 @@ msgstr "找不到与“${ 0 }”匹配的操作。请先添加该操作。"
 #: src/stores/widgetManager.ts
 msgid "Could not find element with the given hash."
 msgstr "找不到具有给定哈希值的元素。"
+
+#: src/components/DataflashLogsPanel.vue
+#, javascript-format
+msgid "Could not find the dataflash log \"${ 0 }\"."
+msgstr ""
 
 #: src/components/VoiceRecordingsLibrary.vue
 msgid "Could not find the selected voice recordings."
@@ -3782,6 +3813,11 @@ msgstr "无法保存实测地形："
 #: src/stores/mission.ts
 msgid "Could not save the traveled distances. They may be lost when Cockpit closes."
 msgstr "无法保存已行驶距离。Cockpit 关闭时这些数据可能会丢失。"
+
+#: src/stores/dataflashLogs.ts
+#, javascript-format
+msgid "Could not save the vehicle dataflash log. ${ 0 }"
+msgstr ""
 
 #: src/stores/mission.ts
 msgid ""
@@ -4211,6 +4247,10 @@ msgstr "数据池变量"
 msgid "DataLake variables creation"
 msgstr "DataLake 变量创建"
 
+#: src/components/DataflashLogsPanel.vue
+msgid "Dataflash log deleted."
+msgstr ""
+
 #: src/views/ConfigurationDevelopmentView.vue
 #: src/views/ToolsLogsView.vue
 msgid "Date/Time"
@@ -4302,6 +4342,7 @@ msgstr "定义地图的初始中心和缩放级别。"
 msgid "Degrees"
 msgstr "度"
 
+#: src/components/DataflashLogsPanel.vue
 #: src/components/InputElementConfig.vue
 #: src/components/MissionLibraryModal.vue
 #: src/components/UserNameInputDialog.vue
@@ -4459,6 +4500,11 @@ msgid ""
 "Delete the custom icon \"${ 0 }\"? Indicators using it will show a "
 "placeholder instead."
 msgstr "删除自定义图标“${ 0 }”？使用该图标的指示器将改为显示占位符。"
+
+#: src/components/DataflashLogsPanel.vue
+#, javascript-format
+msgid "Delete the dataflash log \"${ 0 }\"?"
+msgstr ""
 
 #: src/views/ConfigurationAlertsView.vue
 msgid "Delete the downloaded higher-quality voices and free up their disk space?"
@@ -4774,6 +4820,7 @@ msgstr "完成"
 msgid "Down"
 msgstr "向下"
 
+#: src/components/DataflashLogsPanel.vue
 #: src/components/UpdateNotification.vue
 #: src/components/VideoLibraryModal.vue
 #: src/components/VoiceRecordingsLibrary.vue
@@ -4849,6 +4896,7 @@ msgstr "下载离线地图瓦片"
 msgid "Download your video chunks using the download buttons"
 msgstr "使用下载按钮下载您的视频块"
 
+#: src/components/DataflashLogsPanel.vue
 #: src/views/ConfigurationDevelopmentView.vue
 #: src/views/ToolsLogsView.vue
 #, javascript-format
@@ -9000,6 +9048,10 @@ msgstr "尚未收到数据。"
 msgid "No data sessions found. Select variables to record in the Data Lake table."
 msgstr "未找到数据会话。请在数据湖表中选择要记录的变量。"
 
+#: src/components/DataflashLogsPanel.vue
+msgid "No dataflash logs saved yet."
+msgstr ""
+
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "No deeper than"
 msgstr "不深于"
@@ -9448,6 +9500,7 @@ msgstr "观察者："
 msgid "Obstruction"
 msgstr "障碍物"
 
+#: src/components/DataflashLogsPanel.vue
 #: src/components/geofence/GeoFenceParametersPanel.vue
 msgid "Off"
 msgstr "关"
@@ -10680,6 +10733,10 @@ msgstr ""
 "从网络中的其他设备接收遥测数据，每台设备使用各自的地址。其数据会以设备系统 ID "
 "命名的数据湖变量形式提供，因此小部件可以读取，兴趣点也可以在地图上跟随它。使用设备旁的地图按钮将其放置在地图上，或自行引用其位置变量，例如"
 
+#: src/components/DataflashLogsPanel.vue
+msgid "Receiving"
+msgstr ""
+
 #: src/components/recipes/CreateRecipeDialog.vue
 #, javascript-format
 msgid "Recipe saved as ${ 0 }."
@@ -10742,6 +10799,12 @@ msgstr "视频流“${ 0 }”的录制意外停止。${ 1 }"
 #: src/components/VideoLibraryModal.vue
 msgid "Recording ongoing"
 msgstr "录制中"
+
+#: src/stores/dataflashLogs.ts
+#, javascript-format
+msgid "Recovered ${ 0 } vehicle dataflash log interrupted by Cockpit closing."
+msgid_plural "Recovered ${ 0 } vehicle dataflash logs interrupted by Cockpit closing."
+msgstr[0] ""
 
 #: src/composables/useVoiceRecorder.ts
 #, javascript-format
@@ -10989,6 +11052,12 @@ msgstr "在地图上重新定位"
 #: src/components/configuration/HttpRequestActionConfig.vue
 msgid "Request Type"
 msgstr "请求类型"
+
+#: src/components/DataflashLogsPanel.vue
+msgid ""
+"Requires a direct MAVLink connection (serial, UDP or TCP) in Cockpit "
+"Standalone, or the simulator; not available over the BlueOS connection yet."
+msgstr ""
 
 #: src/components/configuration/HttpRequestActionConfig.vue
 #: src/components/configuration/JavascriptActionConfig.vue
@@ -11391,6 +11460,14 @@ msgstr "已保存在此计算机上。设备上线后将上传到设备。"
 #: src/composables/useVoiceRecorder.ts
 #, javascript-format
 msgid "Saved voice recording \"${ 0 }\"."
+msgstr ""
+
+#: src/components/DataflashLogsPanel.vue
+msgid ""
+"Saves the autopilot's onboard log (.bin) while the vehicle streams it over "
+"MAVLink. The vehicle's LOG_BACKEND_TYPE parameter must include MAVLink. "
+"Only one Cockpit should capture a vehicle at a time, since every Cockpit "
+"answers it as the same ground station."
 msgstr ""
 
 #: src/composables/useOfflineTiles.ts
@@ -12451,6 +12528,10 @@ msgstr "已停止录制流 ${ 0 }。"
 #, javascript-format
 msgid "Stopped waiting to record stream '${ 0 }' again."
 msgstr "已停止等待再次录制流 '${ 0 }'。"
+
+#: src/components/DataflashLogsPanel.vue
+msgid "Stopping"
+msgstr ""
 
 #: src/views/ConfigurationLogsView.vue
 msgid "Stored Telemetry Data"
@@ -14665,6 +14746,10 @@ msgid ""
 "replace it."
 msgstr "设备当前已有围栏，在规划地图上以变暗方式绘制。上传以替换它。"
 
+#: src/components/DataflashLogsPanel.vue
+msgid "Vehicle dataflash logs (MAVLink stream)"
+msgstr ""
+
 #: src/components/MissionLibraryModal.vue
 #: src/views/ConfigurationMAVLinkView.vue
 msgid "Vehicle default"
@@ -15081,6 +15166,10 @@ msgstr "等待"
 msgid "Waiting for EKF data..."
 msgstr "等待 EKF 数据..."
 
+#: src/components/DataflashLogsPanel.vue
+msgid "Waiting for a direct MAVLink connection."
+msgstr ""
+
 #: src/components/blueos-cloud/BlueOsCloudLoginDialog.vue
 msgid "Waiting for authorization..."
 msgstr "正在等待授权……"
@@ -15088,6 +15177,10 @@ msgstr "正在等待授权……"
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Waiting for the terrain check of the mission."
 msgstr "正在等待任务的地形检查。"
+
+#: src/components/DataflashLogsPanel.vue
+msgid "Waiting for the vehicle"
+msgstr ""
 
 #: src/views/ConfigurationGeneralView.vue
 msgid "Waiting for these vehicles to report their positions"

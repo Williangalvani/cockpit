@@ -162,6 +162,7 @@
             </v-data-table>
           </template>
         </ExpansiblePanel>
+        <DataflashLogsPanel />
       </div>
 
       <v-dialog v-model="showSettingsDialog" max-width="460px">
@@ -255,6 +256,7 @@ import { saveAs } from 'file-saver'
 import { t } from 'ttag'
 import { computed, onBeforeMount, onBeforeUnmount, ref, watch } from 'vue'
 
+import DataflashLogsPanel from '@/components/DataflashLogsPanel.vue'
 import ExpansiblePanel from '@/components/ExpansiblePanel.vue'
 import { useSnackbar } from '@/composables/snackbar'
 import {

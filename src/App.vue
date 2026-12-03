@@ -160,6 +160,7 @@ import {
   unregisterActionCallback,
 } from '@/libs/joystick/protocols/cockpit-actions'
 import { isElectron, sleep } from '@/libs/utils'
+import { useDataflashLogsStore } from '@/stores/dataflashLogs'
 import { useGeoFenceStore } from '@/stores/geoFence'
 import { useMissionStore } from '@/stores/mission'
 import { useTerrainStore } from '@/stores/terrain'
@@ -292,6 +293,9 @@ useGeoFenceStore()
 
 // Created at boot so the vehicle's terrain requests are answered before any map is mounted.
 useTerrainStore()
+
+// Created at boot so the vehicle's dataflash log is captured, and interrupted captures recovered, without opening Tools.
+useDataflashLogsStore()
 
 // Keep the main menu and the address showing the same destination.
 useMenuRouteSync()

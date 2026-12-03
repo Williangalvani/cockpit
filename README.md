@@ -111,6 +111,7 @@ Below is a table summarizing the current status, but in general, you can expect 
 | **Voice Recording** | Needs to be downloaded; requires HTTPS/localhost for microphone access | ✅ Saved directly to your folders |
 | **Vehicle Discovery** | ❌ Not available | ✅ Auto-scan for vehicles in the network|
 | **ArduSub Simulator (`sitl://ardusub`)** | Only on the live demo and the GitHub Pages version, in browsers with cross-origin isolation support (Chrome, Edge, Firefox). Embedded pages, like iframe widgets, may not load while it runs | ❌ Not available |
+| **Vehicle Dataflash Log Capture** | Only with the ArduSub simulator; the BlueOS connection can't carry the log stream yet | ✅ Over serial, UDP and TCP vehicle links, saved directly to your folders |
 | **Serial, UDP and TCP Vehicle Links** | ❌ Not available (needs a vehicle address reachable from the browser) | ✅ Connect straight to an autopilot or telemetry radio |
 | **External Serial GNSS** | ❌ Not available (browsers can't access serial devices outside a secure context) | ✅ Read one or more USB/serial NMEA GNSS receivers into the data-lake |
 | **Mobile Coverage Heatmap** | Limited to OpenStreetMap tower data | ✅ Also supports OpenCellID, with a personal API key |

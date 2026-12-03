@@ -7,6 +7,9 @@ import { MavlinkManualControlState } from '../joystick/protocols/mavlink-manual-
 
 let lastTimeLoggedConnectionError = new Date(0)
 
+export const GCS_SYSTEM_ID = 255 // GCS system ID
+export const GCS_COMPONENT_ID = Number(MavComponent.MAV_COMP_ID_UDP_BRIDGE) // Used by historical reasons (Check QGC)
+
 // MAVLink needs a NaN on the wire for unset float fields (e.g. unused COMMAND_INT.z) and JSON.stringify
 // turns those into null, so emit the bare NaN/Infinity literals that mavlink2rest's JSON5 parser accepts.
 const serializeMavlinkJson5 = (pack: Package): string => {
@@ -24,8 +27,8 @@ const serializeMavlinkJson5 = (pack: Package): string => {
 export const sendMavlinkMessage = (message: MavMessage): void => {
   const pack: Package = {
     header: {
-      system_id: 255, // GCS system ID
-      component_id: Number(MavComponent.MAV_COMP_ID_UDP_BRIDGE), // Used by historical reasons (Check QGC)
+      system_id: GCS_SYSTEM_ID,
+      component_id: GCS_COMPONENT_ID,
       sequence: 0,
     },
     message: message,

@@ -625,6 +625,13 @@ msgstr[1] "${ 0 } widgets serão atualizados."
 msgid "${ 0 } widgets"
 msgstr "${ 0 } widgets"
 
+#: src/components/DataflashLogsPanel.vue
+#, javascript-format
+msgid ""
+"${ 0 } · ${ 1 } blocks · ${ 2 } kB · ${ 3 } kB/s · ${ 4 } missing · ${ 5 } "
+"lost"
+msgstr ""
+
 #: src/libs/actions/mavlink-message-actions-message-definitions.ts
 #, javascript-format
 msgid "${ 0 } · Reserved"
@@ -1627,6 +1634,10 @@ msgstr[1] "E mais ${ 0 }, listados no painel de terreno."
 msgid "Animated help"
 msgstr "Ajuda animada"
 
+#: src/components/DataflashLogsPanel.vue
+msgid "Another Cockpit window on this computer is already capturing."
+msgstr ""
+
 #: src/components/OtherControlStationWarningDialog.vue
 msgid "Another GCS is in control"
 msgstr "Outra GCS está no controle"
@@ -2554,6 +2565,7 @@ msgstr ""
 #: src/components/BaseStationConfigPanel.vue
 #: src/components/BaseStationGnssSetupDialog.vue
 #: src/components/DataLakeVariableDialog.vue
+#: src/components/DataflashLogsPanel.vue
 #: src/components/EditMenu.vue
 #: src/components/ExternalFeaturesDiscoveryModal.vue
 #: src/components/GlobalOriginDialog.vue
@@ -2702,6 +2714,10 @@ msgstr "Limitar a altura acima do solo a"
 #: src/components/mini-widgets/SnapshotTool.vue
 msgid "Capture Cockpit work area (standalone-only feature)"
 msgstr "Capturar a área de trabalho do Cockpit (recurso exclusivo do standalone)"
+
+#: src/components/DataflashLogsPanel.vue
+msgid "Capture vehicle dataflash logs"
+msgstr ""
 
 #: src/components/development/MAVLinkMessagesDumper.vue
 msgid "Captured:"
@@ -3917,6 +3933,11 @@ msgstr "Não foi possível copiar o comando. Selecione-o e copie manualmente."
 msgid "Could not delete that dataset:"
 msgstr "Não foi possível excluir esse conjunto de dados:"
 
+#: src/components/DataflashLogsPanel.vue
+#, javascript-format
+msgid "Could not delete the dataflash log. ${ 0 }"
+msgstr ""
+
 #: src/components/VoiceRecordingsLibrary.vue
 #, javascript-format
 msgid "Could not delete the voice recordings. ${ 0 }"
@@ -3931,6 +3952,11 @@ msgid "Could not download all voices. Check your internet connection and try aga
 msgstr ""
 "Não foi possível baixar todas as vozes. Verifique sua conexão com a "
 "internet e tente novamente."
+
+#: src/components/DataflashLogsPanel.vue
+#, javascript-format
+msgid "Could not download the dataflash log. ${ 0 }"
+msgstr ""
 
 #: src/components/VoiceRecordingsLibrary.vue
 #, javascript-format
@@ -3964,6 +3990,11 @@ msgstr ""
 #: src/stores/widgetManager.ts
 msgid "Could not find element with the given hash."
 msgstr "Não foi possível encontrar o elemento com o hash informado."
+
+#: src/components/DataflashLogsPanel.vue
+#, javascript-format
+msgid "Could not find the dataflash log \"${ 0 }\"."
+msgstr ""
 
 #: src/components/VoiceRecordingsLibrary.vue
 msgid "Could not find the selected voice recordings."
@@ -4114,6 +4145,11 @@ msgid "Could not save the traveled distances. They may be lost when Cockpit clos
 msgstr ""
 "Não foi possível salvar as distâncias percorridas. Elas podem ser perdidas "
 "quando o Cockpit for fechado."
+
+#: src/stores/dataflashLogs.ts
+#, javascript-format
+msgid "Could not save the vehicle dataflash log. ${ 0 }"
+msgstr ""
 
 #: src/stores/mission.ts
 msgid ""
@@ -4568,6 +4604,10 @@ msgstr "Variável do data lake"
 msgid "DataLake variables creation"
 msgstr "Criação de variáveis do data lake"
 
+#: src/components/DataflashLogsPanel.vue
+msgid "Dataflash log deleted."
+msgstr ""
+
 #: src/views/ConfigurationDevelopmentView.vue
 #: src/views/ToolsLogsView.vue
 msgid "Date/Time"
@@ -4659,6 +4699,7 @@ msgstr "Define o centro e o nível de zoom iniciais do mapa."
 msgid "Degrees"
 msgstr "Graus"
 
+#: src/components/DataflashLogsPanel.vue
 #: src/components/InputElementConfig.vue
 #: src/components/MissionLibraryModal.vue
 #: src/components/UserNameInputDialog.vue
@@ -4822,6 +4863,11 @@ msgid ""
 msgstr ""
 "Excluir o ícone personalizado \"${ 0 }\"? Os indicadores que o usam "
 "mostrarão um ícone genérico no lugar."
+
+#: src/components/DataflashLogsPanel.vue
+#, javascript-format
+msgid "Delete the dataflash log \"${ 0 }\"?"
+msgstr ""
 
 #: src/views/ConfigurationAlertsView.vue
 msgid "Delete the downloaded higher-quality voices and free up their disk space?"
@@ -5155,6 +5201,7 @@ msgstr "Concluído"
 msgid "Down"
 msgstr "Para baixo"
 
+#: src/components/DataflashLogsPanel.vue
 #: src/components/UpdateNotification.vue
 #: src/components/VideoLibraryModal.vue
 #: src/components/VoiceRecordingsLibrary.vue
@@ -5230,6 +5277,7 @@ msgstr "Baixar tiles para uso offline"
 msgid "Download your video chunks using the download buttons"
 msgstr "Baixe seus blocos de vídeo usando os botões de download"
 
+#: src/components/DataflashLogsPanel.vue
 #: src/views/ConfigurationDevelopmentView.vue
 #: src/views/ToolsLogsView.vue
 #, javascript-format
@@ -9685,6 +9733,10 @@ msgstr ""
 "Nenhuma sessão de dados encontrada. Selecione variáveis para registrar na "
 "tabela do data lake."
 
+#: src/components/DataflashLogsPanel.vue
+msgid "No dataflash logs saved yet."
+msgstr ""
+
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "No deeper than"
 msgstr "Não mais fundo que"
@@ -10167,6 +10219,7 @@ msgstr "Observadores:"
 msgid "Obstruction"
 msgstr "Obstrução"
 
+#: src/components/DataflashLogsPanel.vue
 #: src/components/geofence/GeoFenceParametersPanel.vue
 msgid "Off"
 msgstr "Desligado"
@@ -11536,6 +11589,10 @@ msgstr ""
 "um veículo para posicioná-lo no mapa, ou referencie você mesmo as variáveis "
 "de posição dele, ex."
 
+#: src/components/DataflashLogsPanel.vue
+msgid "Receiving"
+msgstr ""
+
 #: src/components/recipes/CreateRecipeDialog.vue
 #, javascript-format
 msgid "Recipe saved as ${ 0 }."
@@ -11602,6 +11659,12 @@ msgstr "A gravação do stream '${ 0 }' parou inesperadamente. ${ 1 }"
 #: src/components/VideoLibraryModal.vue
 msgid "Recording ongoing"
 msgstr "Gravação em andamento"
+
+#: src/stores/dataflashLogs.ts
+#, javascript-format
+msgid "Recovered ${ 0 } vehicle dataflash log interrupted by Cockpit closing."
+msgid_plural "Recovered ${ 0 } vehicle dataflash logs interrupted by Cockpit closing."
+msgstr[0] ""
 
 #: src/composables/useVoiceRecorder.ts
 #, javascript-format
@@ -11864,6 +11927,12 @@ msgstr "Reposicionar no mapa"
 #: src/components/configuration/HttpRequestActionConfig.vue
 msgid "Request Type"
 msgstr "Tipo de requisição"
+
+#: src/components/DataflashLogsPanel.vue
+msgid ""
+"Requires a direct MAVLink connection (serial, UDP or TCP) in Cockpit "
+"Standalone, or the simulator; not available over the BlueOS connection yet."
+msgstr ""
 
 #: src/components/configuration/HttpRequestActionConfig.vue
 #: src/components/configuration/JavascriptActionConfig.vue
@@ -12286,6 +12355,14 @@ msgstr ""
 #, javascript-format
 msgid "Saved voice recording \"${ 0 }\"."
 msgstr "Gravação de voz \"${ 0 }\" salva."
+
+#: src/components/DataflashLogsPanel.vue
+msgid ""
+"Saves the autopilot's onboard log (.bin) while the vehicle streams it over "
+"MAVLink. The vehicle's LOG_BACKEND_TYPE parameter must include MAVLink. "
+"Only one Cockpit should capture a vehicle at a time, since every Cockpit "
+"answers it as the same ground station."
+msgstr ""
 
 #: src/composables/useOfflineTiles.ts
 #, javascript-format
@@ -13412,6 +13489,10 @@ msgstr "Gravação do stream ${ 0 } parada."
 #, javascript-format
 msgid "Stopped waiting to record stream '${ 0 }' again."
 msgstr "Parou de aguardar para gravar o stream '${ 0 }' novamente."
+
+#: src/components/DataflashLogsPanel.vue
+msgid "Stopping"
+msgstr ""
 
 #: src/views/ConfigurationLogsView.vue
 msgid "Stored Telemetry Data"
@@ -15942,6 +16023,10 @@ msgstr ""
 "O veículo já tem uma cerca, desenhada esmaecida no mapa de planejamento. "
 "Envie para substituí-la."
 
+#: src/components/DataflashLogsPanel.vue
+msgid "Vehicle dataflash logs (MAVLink stream)"
+msgstr ""
+
 #: src/components/MissionLibraryModal.vue
 #: src/views/ConfigurationMAVLinkView.vue
 msgid "Vehicle default"
@@ -16386,6 +16471,10 @@ msgstr "Espera"
 msgid "Waiting for EKF data..."
 msgstr "Aguardando dados do EKF..."
 
+#: src/components/DataflashLogsPanel.vue
+msgid "Waiting for a direct MAVLink connection."
+msgstr ""
+
 #: src/components/blueos-cloud/BlueOsCloudLoginDialog.vue
 msgid "Waiting for authorization..."
 msgstr "Aguardando autorização..."
@@ -16393,6 +16482,10 @@ msgstr "Aguardando autorização..."
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Waiting for the terrain check of the mission."
 msgstr "Aguardando a verificação do terreno da missão."
+
+#: src/components/DataflashLogsPanel.vue
+msgid "Waiting for the vehicle"
+msgstr ""
 
 #: src/views/ConfigurationGeneralView.vue
 msgid "Waiting for these vehicles to report their positions"
