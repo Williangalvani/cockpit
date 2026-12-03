@@ -4,6 +4,9 @@ import { appSitlVersion, checkSitlVersion } from '@/libs/sitl-version'
 import { isElectron } from '@/libs/utils'
 
 import * as Connection from './connection'
+import type { Package } from './m2r/messages/mavlink2rest'
+import { MavComponent, MAVLinkType } from './m2r/messages/mavlink2rest-enum'
+import type { Message } from './m2r/messages/mavlink2rest-message'
 import { RawMavlinkCodec } from './raw-mavlink-codec'
 
 /**
@@ -25,6 +28,10 @@ const ISOLATION_RELOAD_CLOCK_SKEW_MS = 1000
 const SERVICE_WORKER_TIMEOUT_MS = 60_000
 // Florianópolis, Brazil, as lat,lng,alt,yaw. Kept equal to the worker's own fallback for pages that do not pass it.
 const DEFAULT_HOME = '-27.598524,-48.459752,0,0'
+// ArduPilot ignores the origin until its EKF has started, about a second or two after the first heartbeat
+const ORIGIN_RETRY_INTERVAL_MS = 1000
+const ORIGIN_MAX_ATTEMPTS = 15
+const SITL_SYSTEM_ID = 1
 const ONLY_ON_PAGES = 'The simulator only runs in the Cockpit web version on GitHub Pages.'
 const VERSION_MISMATCH =
   "The simulator files are from different Cockpit versions (an old cached copy). Reload the page; if it persists, clear this site's data."
@@ -118,6 +125,30 @@ export const parseSitlHome = (home: string): SitlHome | null => {
   return { lat, lon }
 }
 
+/**
+ * The SET_GPS_GLOBAL_ORIGIN that puts the simulated vehicle's EKF origin at its home. Without an origin, which the
+ * first GPS fix only sets several seconds after the link, ArduSub warns "Compass performance degraded" when arming
+ * @param {string} home The home option, as lat,lon,alt,heading
+ * @returns {Package | null} The mavlink2rest message, or null when the home is not a valid position
+ */
+export const getSitlOriginMessage = (home: string): Package | null => {
+  const position = parseSitlHome(home)
+  if (position === null) return null
+  const altitude = Number(home.split(',')[2])
+  const message: Message.SetGpsGlobalOrigin = {
+    type: MAVLinkType.SET_GPS_GLOBAL_ORIGIN,
+    target_system: SITL_SYSTEM_ID,
+    latitude: Math.round(position.lat * 1e7),
+    longitude: Math.round(position.lon * 1e7),
+    altitude: Number.isFinite(altitude) ? Math.round(altitude * 1e3) : 0,
+    time_usec: 0,
+  }
+  return {
+    header: { system_id: 255, component_id: Number(MavComponent.MAV_COMP_ID_UDP_BRIDGE), sequence: 0 },
+    message,
+  }
+}
+
 let activeSitlConnection: SitlConnection | undefined = undefined
 let activeSitlHome: SitlHome | null = null
 
@@ -160,6 +191,8 @@ export class SitlConnection extends Connection.Abstract {
   private _codec = new RawMavlinkCodec()
   private _worker: Worker | undefined
   private _disposed = false
+  private _originTimer: ReturnType<typeof setInterval> | undefined
+  private _textDecoder = new TextDecoder()
 
   /**
    * Start the simulator, reloading the page first when it is not cross-origin isolated.
@@ -225,10 +258,42 @@ export class SitlConnection extends Connection.Abstract {
           return
         }
         resolve()
-        this._codec.decode(data, (message) => this.onRead.emit_value(message))
+        this._codec.decode(data, (message) => {
+          // The autopilot only reports its origin once one is set
+          if (this._originTimer !== undefined && this._textDecoder.decode(message).includes('"GPS_GLOBAL_ORIGIN"')) {
+            this.stopSettingOrigin()
+          }
+          this.onRead.emit_value(message)
+        })
       }
       worker.onerror = (event: Event) => fail((event as ErrorEvent).message, genericFailure)
     })
+    if (!this._disposed) this.setOriginToHome(home)
+  }
+
+  /**
+   * Keep sending the home as the EKF origin until the autopilot confirms it. When the GPS set an origin first, the
+   * autopilot answers nothing, so the attempt limit ends it
+   * @param {string} home The home option, as lat,lon,alt,heading
+   */
+  private setOriginToHome(home: string): void {
+    const message = getSitlOriginMessage(home)
+    if (message === null) return
+    const bytes = new TextEncoder().encode(JSON.stringify(message))
+    let attempts = 0
+    this._originTimer = setInterval(() => {
+      this.write(bytes)
+      attempts += 1
+      if (attempts >= ORIGIN_MAX_ATTEMPTS) this.stopSettingOrigin()
+    }, ORIGIN_RETRY_INTERVAL_MS)
+  }
+
+  /**
+   * Stop sending the EKF origin
+   */
+  private stopSettingOrigin(): void {
+    clearInterval(this._originTimer)
+    this._originTimer = undefined
   }
 
   /**
@@ -268,6 +333,7 @@ export class SitlConnection extends Connection.Abstract {
    */
   disconnect(): boolean {
     this._disposed = true
+    this.stopSettingOrigin()
     // The connection replacing this one starts before this one is disconnected
     if (activeSitlConnection === this) {
       activeSitlConnection = undefined

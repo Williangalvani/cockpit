@@ -1,6 +1,11 @@
 import { expect, test, vi } from 'vitest'
 
-import { getSitlHome, isRecentIsolationReload, parseSitlHome } from '@/libs/connection/sitl-connection'
+import {
+  getSitlHome,
+  getSitlOriginMessage,
+  isRecentIsolationReload,
+  parseSitlHome,
+} from '@/libs/connection/sitl-connection'
 
 // The codec's WebAssembly package does not load under Node
 vi.mock('@/libs/connection/raw-mavlink-codec', () => ({ RawMavlinkCodec: vi.fn() }))
@@ -36,4 +41,28 @@ test('parseSitlHome', () => {
 
 test('getSitlHome is null without a sitl:// connection', () => {
   expect(getSitlHome()).toBe(null)
+})
+
+test('getSitlOriginMessage', () => {
+  expect(getSitlOriginMessage('33.810313,-118.393867,0,270')).toEqual({
+    header: { system_id: 255, component_id: 240, sequence: 0 },
+    message: {
+      type: 'SET_GPS_GLOBAL_ORIGIN',
+      target_system: 1,
+      latitude: 338103130,
+      longitude: -1183938670,
+      altitude: 0,
+      time_usec: 0,
+    },
+  })
+  expect(getSitlOriginMessage('-27.598524,-48.459752,12.3456,0')?.message).toMatchObject({
+    latitude: -275985240,
+    longitude: -484597520,
+    altitude: 12346,
+  })
+  // Without an altitude
+  expect(getSitlOriginMessage('-27.598524,-48.459752')?.message.altitude).toBe(0)
+  expect(getSitlOriginMessage('-27.598524,-48.459752,high,0')?.message.altitude).toBe(0)
+  expect(getSitlOriginMessage('91,0,0,0')).toBe(null)
+  expect(getSitlOriginMessage('')).toBe(null)
 })
