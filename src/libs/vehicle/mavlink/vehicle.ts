@@ -50,6 +50,7 @@ import {
 } from '@/libs/vehicle/mavlink/geofence-conversion'
 import { downloadMissionItems } from '@/libs/vehicle/mavlink/mission-download'
 import { MissionRefusedError, uploadMissionItems } from '@/libs/vehicle/mavlink/mission-upload'
+import { REMOTE_LOG_BLOCK_BYTES, remoteLogDataBlocks } from '@/libs/vehicle/mavlink/remote-log/blocks'
 import {
   type GlobalOrigin,
   type MAVLinkParameterSetData,
@@ -398,6 +399,26 @@ export abstract class MAVLinkVehicle<Modes> extends Vehicle.AbstractVehicle<Mode
   }
 
   /**
+   * Publish a dataflash log block decoded by mavlink2rest. Its dialect types the block number as an enum, so real
+   * blocks only arrive, with a plain number, from a mavlink2rest that no longer does.
+   * @param {Package} mavlinkPackage
+   */
+  private publishRemoteLogBlock(mavlinkPackage: Package): void {
+    const { seqno, data, target_system, target_component } = mavlinkPackage.message as Record<string, unknown>
+    if (typeof seqno !== 'number' || !Array.isArray(data)) return
+    const bytes = new Uint8Array(REMOTE_LOG_BLOCK_BYTES)
+    bytes.set(data.slice(0, REMOTE_LOG_BLOCK_BYTES))
+    remoteLogDataBlocks.emit_value({
+      systemId: mavlinkPackage.header.system_id,
+      componentId: mavlinkPackage.header.component_id,
+      targetSystem: Number(target_system),
+      targetComponent: Number(target_component),
+      seqno,
+      data: bytes,
+    })
+  }
+
+  /**
    *  Decode incoming message
    * @param {Uint8Array} message
    */
@@ -416,6 +437,10 @@ export abstract class MAVLinkVehicle<Modes> extends Vehicle.AbstractVehicle<Mode
     }
 
     const { system_id, component_id } = mavlink_message.header
+
+    if (mavlink_message.message.type === MAVLinkType.REMOTE_LOG_DATA_BLOCK && system_id === this.currentSystemId) {
+      this.publishRemoteLogBlock(mavlink_message)
+    }
 
     if (system_id !== this.currentSystemId || component_id !== 1) {
       // For non-main systems, only inject variables from the MAVLink messages into the DataLake if the user wants to

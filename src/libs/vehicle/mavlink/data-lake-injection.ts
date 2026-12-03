@@ -1,5 +1,6 @@
 import { createDataLakeVariable, getDataLakeVariableInfo, setDataLakeVariableData } from '@/libs/actions/data-lake'
 import type { Package } from '@/libs/connection/m2r/messages/mavlink2rest'
+import { MAVLinkType } from '@/libs/connection/m2r/messages/mavlink2rest-enum'
 import mavlinkDefinition from '@/libs/vehicle/mavlink/mavlink-definition'
 
 import { flattenData } from '../common/data-flattener'
@@ -33,6 +34,8 @@ const setVariable = (id: string, name: string, value: string | number, getUnit?:
  */
 export const injectMavlinkPackageIntoDataLake = (mavlinkPackage: Package, legacyVariablesSystemId?: number): void => {
   const messageType = mavlinkPackage.message.type
+  // Dataflash log blocks stream at hundreds per second and would each update 200 variables of raw log bytes
+  if (messageType === MAVLinkType.REMOTE_LOG_DATA_BLOCK) return
   const { system_id: messageSystemId, component_id: messageComponentId } = mavlinkPackage.header
   const prefix = `/mavlink/${messageSystemId}/${messageComponentId}`
   const suffix = `(MAVLink / System: ${messageSystemId} / Component: ${messageComponentId})`
