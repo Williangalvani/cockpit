@@ -138,16 +138,21 @@ export const checkSitlVersion = (): Promise<SitlVersionStatus> => {
 
 /**
  * Versions the URL of the BlueSim export Cockpit ships, so its page is not an old cached copy,
- * and points it at this page's physics channel
+ * and points it, or Cockpit's bluesim-js build, at this page's physics channel
  * @param {string} source The simulator URL, relative to Cockpit's
  * @param {string} channel The id of this page's physics channel with the SITL worker
- * @returns {string} The absolute URL, with the BlueSim version and channel when it is Cockpit's own BlueSim
+ * @returns {string} The absolute URL, with the channel when it is Cockpit's own BlueSim, and its version for bluesim/
  */
 export const versionedSimulatorUrl = (source: string, channel: string): string => {
   const url = new URL(source, document.baseURI)
-  const blueSimUrl = new URL('bluesim/index.html', document.baseURI)
-  if (url.origin !== blueSimUrl.origin || url.pathname !== blueSimUrl.pathname) return url.href
-  if (appSitlVersion.bluesim !== NOT_VERSIONED) url.searchParams.set('v', appSitlVersion.bluesim)
+  const isSameFile = (path: string): boolean => {
+    const file = new URL(path, document.baseURI)
+    return url.origin === file.origin && url.pathname === file.pathname
+  }
+  const isBlueSim = isSameFile('bluesim/index.html')
+  if (!isBlueSim && !isSameFile('bluesim-js/index.html')) return url.href
+  // bluesim-js loads content-hashed assets and its page is fetched network-first, so it needs no version of its own
+  if (isBlueSim && appSitlVersion.bluesim !== NOT_VERSIONED) url.searchParams.set('v', appSitlVersion.bluesim)
   url.searchParams.set('channel', channel)
   return url.href
 }

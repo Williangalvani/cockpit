@@ -7,7 +7,7 @@ self.addEventListener('fetch', (event) => {
     request.mode === 'navigate' && url.searchParams.get('MAVLink2RestWebsocketURI')?.startsWith('sitl:')
   const isSitlWorker = request.destination === 'worker' && url.pathname.includes('/sitl/')
   // An isolated page can only embed iframes that are isolated too, BlueSim is shown in an IFrame widget
-  const isBlueSimNavigation = request.mode === 'navigate' && url.pathname.includes('/bluesim/')
+  const isBlueSimNavigation = request.mode === 'navigate' && /\/bluesim(-js)?\//.test(url.pathname)
   if (!isSitlNavigation && !isSitlWorker && !isBlueSimNavigation) return
 
   event.respondWith(

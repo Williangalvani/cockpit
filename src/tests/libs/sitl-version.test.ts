@@ -22,4 +22,12 @@ test('versionedSimulatorUrl', () => {
   expect(versioned.searchParams.get('v')).toBe(appSitlVersion.bluesim === 'none' ? null : appSitlVersion.bluesim)
   expect(versioned.searchParams.get('channel')).toBe('tab-1')
   expect(versionedSimulatorUrl('https://example.com/sim.html?a=1', 'tab-1')).toBe('https://example.com/sim.html?a=1')
+
+  // The version is a hash of the Godot export in bluesim/, which says nothing about bluesim-js
+  const js = new URL(versionedSimulatorUrl('bluesim-js/index.html?level=reef', 'tab-2'))
+  expect(js.searchParams.get('level')).toBe('reef')
+  expect(js.searchParams.get('v')).toBeNull()
+  expect(js.searchParams.get('channel')).toBe('tab-2')
+  const other = new URL('bluesim-js/other.html', document.baseURI).href
+  expect(versionedSimulatorUrl(other, 'tab-2')).toBe(other)
 })
